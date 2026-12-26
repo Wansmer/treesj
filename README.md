@@ -218,6 +218,7 @@ By default, TreeSJ has presets for these languages:
 - **Zig**;
 - **Julia**;
 - **Terraform**;
+- **Terragrunt**;
 - **Typst**;
 - **Qml**;
 
