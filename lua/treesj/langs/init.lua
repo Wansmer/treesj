@@ -1,4 +1,5 @@
 local M = {}
+local utils = require('treesj.langs.utils')
 
 M.configured_langs = {
   'javascript',
@@ -45,10 +46,32 @@ M.configured_langs = {
   'qmljs',
 }
 
-M.presets = {}
+local configured = {}
 
 for _, lang in ipairs(M.configured_langs) do
-  M.presets[lang] = require('treesj.langs.' .. lang)
+  configured[lang] = true
 end
+
+function M.new_presets()
+  local presets = {}
+
+  setmetatable(presets, {
+    __index = function(tbl, lang)
+      if not configured[lang] then
+        return nil
+      end
+
+      local loaded = utils._prepare_presets({
+        [lang] = require('treesj.langs.' .. lang),
+      })[lang]
+      rawset(tbl, lang, loaded)
+      return loaded
+    end,
+  })
+
+  return presets
+end
+
+M.presets = M.new_presets()
 
 return M

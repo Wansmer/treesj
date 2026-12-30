@@ -8,6 +8,9 @@ test-langs:
 test-chold:
 	nvim --headless -u tests/minimal.lua -c "PlenaryBustedDirectory tests/chold {minimal_init = 'tests/minimal.lua'}"
 
+test-lazy:
+	nvim --headless -u tests/minimal.lua -c "PlenaryBustedFile tests/lazy_spec.lua"
+
 # M string = mode 'start'|'end'|'hold'
 test-chold-m:
 	nvim --headless -u tests/minimal.lua -c "PlenaryBustedDirectory tests/chold/${M}_spec.lua {minimal_init = 'tests/minimal.lua'}"

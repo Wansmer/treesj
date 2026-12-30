@@ -20,7 +20,7 @@ local DEFAULT_SETTINGS = {
   ---@type boolean Notify about possible problems or not
   notify = true,
   ---@type table Presets for languages
-  langs = lu._prepare_presets(langs.presets),
+  langs = langs.presets,
   ---@type boolean Use `dot` for repeat action
   dot_repeat = true,
   ---@type nil|function Callback for treesj error handler. func (err_text, level, ...)
@@ -53,6 +53,23 @@ local commands = {
 
 M.settings = DEFAULT_SETTINGS
 
+local function merge_langs(default_langs, overrides)
+  local result = langs.new_presets()
+
+  for lang, presets in pairs(default_langs) do
+    result[lang] = presets
+  end
+
+  for lang, presets in pairs(overrides or {}) do
+    local merged = vim.tbl_deep_extend('force', result[lang] or {}, presets)
+    merged = lu._prepare_presets({ [lang] = merged })
+    merged = lu._skip_disabled(merged)
+    result[lang] = merged[lang]
+  end
+
+  return result
+end
+
 local function merge_settings(default_settings, opts)
   opts = opts or {}
 
@@ -67,8 +84,7 @@ local function merge_settings(default_settings, opts)
   end
 
   local settings = vim.tbl_deep_extend('force', default_settings, opts)
-  settings.langs = lu._prepare_presets(settings.langs)
-  settings.langs = lu._skip_disabled(settings.langs)
+  settings.langs = merge_langs(default_settings.langs, opts.langs)
   return settings
 end
 
