@@ -44,6 +44,7 @@ M.configured_langs = {
   'typst',
   'qml',
   'qmljs',
+  'hcl',
 }
 
 local configured = {}
